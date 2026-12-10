@@ -5,18 +5,71 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <title>HK SKATES | Skate Culture. Gear. Training.</title>
-  <meta name="description" content="Discover HK SKATES for skating equipment, training and dependable skate repairs. Supporting beginners, experienced skaters, schools and institutions across East Africa.">
+  <title>HK SKATES | Skates, Training & Repairs in East Africa</title>
+
+  <meta name="description" content="HK SKATES provides skating equipment, inline skates, skating training and dependable skate repairs. Supporting beginners, experienced skaters, schools and institutions across East Africa.">
+
+  <meta name="keywords" content="HK SKATES, inline skates East Africa, skating equipment, skate shop, skating lessons, skating training, skate repairs, protective skating gear">
+
+  <meta name="author" content="HK SKATES">
+  <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#111111">
 
-  <meta property="og:title" content="HK SKATES | Find Your Freedom">
-  <meta property="og:description" content="Skate sales, training and repairs. Find your freedom on wheels.">
+  <link rel="canonical" href="https://hk-skates-website.vercel.app/">
+
+  <meta property="og:title" content="HK SKATES | Skating Equipment, Training & Repairs">
+  <meta property="og:description" content="Find your freedom on wheels. Explore skating equipment, training and repairs with HK SKATES across East Africa.">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://hk-skates-website.vercel.app/">
+  <meta property="og:image" content="https://hk-skates-website.vercel.app/assets/skates.jpg">
+  <meta property="og:site_name" content="HK SKATES">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="HK SKATES | Find Your Freedom">
+  <meta name="twitter:description" content="Skating equipment, training and dependable repairs across East Africa.">
+  <meta name="twitter:image" content="https://hk-skates-website.vercel.app/assets/skates.jpg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="style.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://hk-skates-website.vercel.app/#organization",
+        "name": "HK SKATES",
+        "url": "https://hk-skates-website.vercel.app/",
+        "description": "HK SKATES sells skating equipment, provides skating training and offers skate repairs across the East African skating community.",
+        "areaServed": {
+          "@type": "Place",
+          "name": "East Africa"
+        },
+        "knowsAbout": [
+          "Inline skates",
+          "Skating equipment",
+          "Skating training",
+          "Skate repairs",
+          "Protective skating gear"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://hk-skates-website.vercel.app/#website",
+        "url": "https://hk-skates-website.vercel.app/",
+        "name": "HK SKATES",
+        "publisher": {
+          "@id": "https://hk-skates-website.vercel.app/#organization"
+        },
+        "inLanguage": "en"
+      }
+    ]
+  }
+  </script>
 </head>
 
 <body>
@@ -100,7 +153,6 @@
 
     <!-- SHOP -->
     <section class="shop-section section-padding" id="shop">
-
       <div class="section-heading">
         <div>
           <p class="eyebrow">01 / THE COLLECTION</p>
@@ -217,7 +269,6 @@
 
     <!-- SERVICES -->
     <section class="services-section section-padding" id="services">
-
       <div class="section-heading">
         <div>
           <p class="eyebrow">03 / WHAT WE DO</p>
@@ -293,6 +344,7 @@
         </p>
         <a href="#contact" class="btn btn-primary">BE PART OF THE JOURNEY <span>↗</span></a>
       </div>
+
       <div class="community-image">
         <img src="assets/skates.jpg" alt="Skating equipment for the skating community">
         <span>FIND YOUR FREEDOM / HK SKATES</span>
@@ -301,7 +353,6 @@
 
     <!-- ABOUT -->
     <section class="about-section section-padding" id="about">
-
       <div class="about-image">
         <img src="assets/product-5.jpg" alt="Skating equipment and accessories">
         <span class="about-image-note">OUR STORY / 04</span>
@@ -400,18 +451,16 @@
             </button>
 
             <p class="review-form-status" id="reviewStatus" aria-live="polite">
-              Review submissions will be enabled after the secure review system is connected.
+              Your review will be checked before it appears publicly.
             </p>
           </form>
         </div>
       </div>
 
-      <!-- APPROVED CUSTOMER REVIEWS -->
       <div class="approved-reviews-section">
         <div class="approved-reviews-heading">
           <p class="eyebrow">THE WORD FROM OUR CUSTOMERS</p>
           <h3>REAL EXPERIENCES.<br>REAL PEOPLE.</h3>
-
           <div class="reviews-summary">
             <strong id="reviewsAverage">—</strong>
             <span id="reviewsStars">★★★★★</span>
@@ -557,5 +606,6 @@
   </a>
 
   <script src="app.js"></script>
+
 </body>
 </html>
