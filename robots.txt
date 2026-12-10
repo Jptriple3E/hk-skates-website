@@ -1,0 +1,5 @@
+
+User-agent: *
+Allow: /
+
+Sitemap: https://hk-skates-website.vercel.app/sitemap.xml
