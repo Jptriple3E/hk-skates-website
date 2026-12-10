@@ -1,17 +1,13 @@
 
 "use strict";
 
-// ==========================================
-// HK SKATES - WEBSITE FUNCTIONALITY
-// ==========================================
+/* =========================================
+   HK SKATES — WEBSITE FUNCTIONALITY
+========================================= */
 
 const WHATSAPP_NUMBER = "254710702023";
 
 let cart = [];
-
-// ==========================================
-// GET WEBSITE ELEMENTS
-// ==========================================
 
 const menuToggle = document.getElementById("menuToggle");
 const navigation = document.getElementById("navigation");
@@ -19,7 +15,6 @@ const navigation = document.getElementById("navigation");
 const cartTrigger = document.getElementById("cartTrigger");
 const cartOverlay = document.getElementById("cartOverlay");
 const cartClose = document.getElementById("cartClose");
-
 const cartItems = document.getElementById("cartItems");
 const cartCount = document.getElementById("cartCount");
 const cartCheckout = document.getElementById("cartCheckout");
@@ -27,9 +22,14 @@ const cartCheckout = document.getElementById("cartCheckout");
 const paymentEnquiry = document.getElementById("paymentEnquiry");
 const currentYear = document.getElementById("currentYear");
 
-// ==========================================
-// WHATSAPP FUNCTION
-// ==========================================
+const reviewForm = document.getElementById("reviewForm");
+const reviewSubmit = document.getElementById("reviewSubmit");
+const reviewStatus = document.getElementById("reviewStatus");
+
+
+/* =========================================
+   WHATSAPP
+========================================= */
 
 function openWhatsApp(message) {
   const url =
@@ -41,40 +41,58 @@ function openWhatsApp(message) {
   window.location.href = url;
 }
 
-// ==========================================
-// MOBILE NAVIGATION
-// ==========================================
+
+/* =========================================
+   MOBILE NAVIGATION
+========================================= */
 
 if (menuToggle && navigation) {
+  menuToggle.setAttribute("aria-expanded", "false");
+
   menuToggle.addEventListener("click", () => {
-    navigation.classList.toggle("open");
+    const isOpen = navigation.classList.toggle("open");
+
+    menuToggle.setAttribute(
+      "aria-expanded",
+      String(isOpen)
+    );
+
+    menuToggle.setAttribute(
+      "aria-label",
+      isOpen ? "Close navigation menu" : "Open navigation menu"
+    );
   });
 
   navigation.querySelectorAll("a").forEach(link => {
     link.addEventListener("click", () => {
       navigation.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "Open navigation menu");
     });
   });
 }
 
-// ==========================================
-// OPEN CART
-// ==========================================
 
-if (cartTrigger && cartOverlay) {
-  cartTrigger.addEventListener("click", () => {
-    cartOverlay.classList.add("active");
-  });
+/* =========================================
+   CART OPEN AND CLOSE
+========================================= */
+
+function openShoppingCart() {
+  if (!cartOverlay) return;
+
+  cartOverlay.classList.add("active");
+  document.body.style.overflow = "hidden";
 }
 
-// ==========================================
-// CLOSE CART
-// ==========================================
-
 function closeShoppingCart() {
-  if (cartOverlay) {
-    cartOverlay.classList.remove("active");
-  }
+  if (!cartOverlay) return;
+
+  cartOverlay.classList.remove("active");
+  document.body.style.overflow = "";
+}
+
+if (cartTrigger) {
+  cartTrigger.addEventListener("click", openShoppingCart);
 }
 
 if (cartClose) {
@@ -89,17 +107,16 @@ if (cartOverlay) {
   });
 }
 
-// CLOSE CART WITH ESCAPE KEY
-
 document.addEventListener("keydown", event => {
   if (event.key === "Escape") {
     closeShoppingCart();
   }
 });
 
-// ==========================================
-// CONTINUE SHOPPING BUTTON
-// ==========================================
+
+/* =========================================
+   CONTINUE SHOPPING
+========================================= */
 
 const cartFooter = document.querySelector(".cart-footer");
 
@@ -107,12 +124,13 @@ if (cartFooter && cartCheckout) {
   const continueShopping = document.createElement("button");
 
   continueShopping.type = "button";
-  continueShopping.className = "btn btn-outline";
-  continueShopping.textContent = "CONTINUE SHOPPING";
-  continueShopping.style.width = "100%";
-  continueShopping.style.marginBottom = "12px";
+  continueShopping.className = "continue-shopping";
+  continueShopping.textContent = "← CONTINUE SHOPPING";
 
-  cartFooter.insertBefore(continueShopping, cartCheckout);
+  cartFooter.insertBefore(
+    continueShopping,
+    cartCheckout
+  );
 
   continueShopping.addEventListener("click", () => {
     closeShoppingCart();
@@ -128,9 +146,10 @@ if (cartFooter && cartCheckout) {
   });
 }
 
-// ==========================================
-// ADD PRODUCTS TO CART
-// ==========================================
+
+/* =========================================
+   ADD PRODUCTS TO CART
+========================================= */
 
 document.querySelectorAll(".add-to-cart").forEach(button => {
   button.addEventListener("click", () => {
@@ -153,21 +172,22 @@ document.querySelectorAll(".add-to-cart").forEach(button => {
 
     updateCart();
 
-    const originalText = button.textContent;
+    const originalHTML = button.innerHTML;
 
-    button.textContent = "ADDED ✓";
+    button.innerHTML = "ADDED ✓";
     button.disabled = true;
 
     setTimeout(() => {
-      button.textContent = originalText;
+      button.innerHTML = originalHTML;
       button.disabled = false;
     }, 1000);
   });
 });
 
-// ==========================================
-// UPDATE CART DISPLAY
-// ==========================================
+
+/* =========================================
+   UPDATE CART
+========================================= */
 
 function updateCart() {
   const totalQuantity = cart.reduce(
@@ -183,7 +203,7 @@ function updateCart() {
 
   if (cart.length === 0) {
     cartItems.innerHTML =
-      '<p class="empty-cart">Your cart is currently empty.</p>';
+      '<p class="empty-cart">Your bag is currently empty.</p>';
 
     return;
   }
@@ -194,7 +214,7 @@ function updateCart() {
       <div>
         <strong>${escapeHTML(item.name)}</strong>
 
-        <p style="color:#9ba8b8;margin-top:6px;font-size:12px;">
+        <p style="margin-top:6px;font-size:11px;color:#777970;">
           Quantity: ${item.quantity}
         </p>
       </div>
@@ -225,9 +245,10 @@ function updateCart() {
   });
 }
 
-// ==========================================
-// SAFE TEXT DISPLAY
-// ==========================================
+
+/* =========================================
+   SAFE HTML TEXT
+========================================= */
 
 function escapeHTML(value) {
   return String(value).replace(/[&<>"']/g, char => ({
@@ -239,14 +260,16 @@ function escapeHTML(value) {
   })[char]);
 }
 
-// ==========================================
-// WHATSAPP CHECKOUT
-// ==========================================
+
+/* =========================================
+   WHATSAPP CHECKOUT
+========================================= */
 
 if (cartCheckout) {
   cartCheckout.addEventListener("click", () => {
+
     if (cart.length === 0) {
-      alert("Your cart is empty. Please add a product first.");
+      alert("Your bag is empty. Please add a product first.");
       return;
     }
 
@@ -261,9 +284,11 @@ I would like to enquire about these products:
 ${products}
 
 Please confirm:
-- Product availability
-- Prices
-- Delivery options
+
+1. Product availability
+2. Total price
+3. Delivery options
+4. Payment instructions
 
 Thank you.`;
 
@@ -271,12 +296,14 @@ Thank you.`;
   });
 }
 
-// ==========================================
-// SERVICE ENQUIRIES
-// ==========================================
+
+/* =========================================
+   SERVICE ENQUIRIES
+========================================= */
 
 document.querySelectorAll("[data-service]").forEach(button => {
   button.addEventListener("click", () => {
+
     const service = button.dataset.service;
 
     if (!service) return;
@@ -293,9 +320,10 @@ Thank you.`;
   });
 });
 
-// ==========================================
-// PAYMENT ENQUIRY
-// ==========================================
+
+/* =========================================
+   PAYMENT CONFIRMATION
+========================================= */
 
 if (paymentEnquiry) {
   paymentEnquiry.addEventListener("click", () => {
@@ -309,7 +337,12 @@ The payment details I have are:
 Business Number: 222111
 Account Number: 702023
 
-Please confirm that these details are correct, the payment provider, and the total amount I should pay.
+Please confirm:
+
+1. The payment provider
+2. Whether these account details are correct
+3. The total amount I should pay
+4. Any additional payment instructions
 
 Thank you.`;
 
@@ -317,18 +350,42 @@ Thank you.`;
   });
 }
 
-// ==========================================
-// COPYRIGHT YEAR
-// ==========================================
+
+/* =========================================
+   CUSTOMER REVIEWS
+   BACKEND NOT CONNECTED YET
+========================================= */
+
+if (reviewForm && reviewSubmit && reviewStatus) {
+
+  reviewSubmit.disabled = true;
+
+  reviewStatus.textContent =
+    "Customer reviews will open once the secure review system is connected.";
+
+  reviewForm.addEventListener("submit", event => {
+    event.preventDefault();
+
+    reviewStatus.textContent =
+      "Review submissions are not available yet. Please check back soon.";
+  });
+}
+
+
+/* =========================================
+   COPYRIGHT YEAR
+========================================= */
 
 if (currentYear) {
   currentYear.textContent = new Date().getFullYear();
 }
 
-// ==========================================
-// INITIALISE WEBSITE
-// ==========================================
+
+/* =========================================
+   INITIALISE WEBSITE
+========================================= */
 
 updateCart();
 
-console.log("HK SKATES website functionality loaded successfully.");
+console.log("HK SKATES website loaded successfully.");
+.
