@@ -89,7 +89,8 @@ if (cartOverlay) {
   });
 }
 
-// Close cart with Escape key
+// CLOSE CART WITH ESCAPE KEY
+
 document.addEventListener("keydown", event => {
   if (event.key === "Escape") {
     closeShoppingCart();
@@ -155,7 +156,6 @@ document.querySelectorAll(".add-to-cart").forEach(button => {
     const originalText = button.textContent;
 
     button.textContent = "ADDED ✓";
-
     button.disabled = true;
 
     setTimeout(() => {
@@ -299,11 +299,17 @@ Thank you.`;
 
 if (paymentEnquiry) {
   paymentEnquiry.addEventListener("click", () => {
+
     const message = `Hello HK SKATES!
 
 I would like to confirm the payment details for my order.
 
-Please confirm the payment provider, total amount and payment instructions.
+The payment details I have are:
+
+Business Number: 222111
+Account Number: 702023
+
+Please confirm that these details are correct, the payment provider, and the total amount I should pay.
 
 Thank you.`;
 
