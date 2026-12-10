@@ -1,0 +1,389 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>HK SKATES | Review Management</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 25px 16px;
+      background: #f2f0e9;
+      color: #171916;
+      font-family: Arial, sans-serif;
+    }
+
+    main {
+      max-width: 850px;
+      margin: 30px auto;
+    }
+
+    .brand {
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 3px;
+      color: #315cff;
+    }
+
+    h1 {
+      font-size: clamp(30px, 7vw, 48px);
+      margin: 14px 0;
+    }
+
+    .intro {
+      color: #666;
+      line-height: 1.7;
+      font-size: 14px;
+    }
+
+    .panel {
+      margin-top: 25px;
+      padding: 22px;
+      background: #fffefa;
+      border: 1px solid #ddd;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+
+    button {
+      padding: 13px 17px;
+      border: 0;
+      background: #171916;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: .5;
+      cursor: wait;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 24px 0;
+    }
+
+    .tabs button {
+      background: #deddd6;
+      color: #171916;
+    }
+
+    .tabs button.active {
+      background: #315cff;
+      color: white;
+    }
+
+    .review {
+      margin: 14px 0;
+      padding: 20px;
+      background: #fffefa;
+      border: 1px solid #ddd;
+    }
+
+    .review h3 {
+      margin: 0 0 8px;
+    }
+
+    .stars {
+      color: #315cff;
+      letter-spacing: 2px;
+      margin: 10px 0;
+    }
+
+    .review p {
+      font-size: 13px;
+      line-height: 1.8;
+      overflow-wrap: anywhere;
+    }
+
+    .meta {
+      color: #777;
+      font-size: 11px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 15px;
+    }
+
+    .approve { background: #267347; }
+    .reject { background: #b33a32; }
+
+    #status {
+      font-size: 13px;
+      line-height: 1.7;
+      color: #555;
+    }
+
+    .hidden { display: none; }
+
+    .logout {
+      float: right;
+      background: #777;
+    }
+
+    @media(max-width: 500px) {
+      .panel { padding: 17px; }
+      .review { padding: 16px; }
+    }
+  </style>
+</head>
+
+<body>
+<main>
+  <div class="brand">HK / SKATES</div>
+  <h1>REVIEW MANAGEMENT</h1>
+
+  <p class="intro">
+    Private management area. Review customer feedback and decide
+    which reviews should appear on the public website.
+  </p>
+
+  <section class="panel" id="loginPanel">
+    <h2>Administrator access</h2>
+
+    <label for="adminToken">Private admin token</label>
+    <input
+      id="adminToken"
+      type="password"
+      placeholder="Enter your private token"
+      autocomplete="off"
+    >
+
+    <button id="loginButton">ACCESS REVIEWS</button>
+    <p id="loginStatus" role="status"></p>
+  </section>
+
+  <section id="dashboard" class="hidden">
+    <button class="logout" id="logoutButton">LOG OUT</button>
+
+    <div style="clear:both"></div>
+
+    <div class="tabs">
+      <button data-status="pending" class="active">PENDING</button>
+      <button data-status="approved">APPROVED</button>
+      <button data-status="rejected">REJECTED</button>
+    </div>
+
+    <p id="status" role="status">Loading reviews...</p>
+    <div id="reviewList"></div>
+  </section>
+</main>
+
+<script>
+"use strict";
+
+const API = "https://hk-skates-reviews-api.emmanueleboh219.workers.dev";
+
+let adminToken = "";
+let currentStatus = "pending";
+
+const loginPanel = document.getElementById("loginPanel");
+const dashboard = document.getElementById("dashboard");
+const tokenInput = document.getElementById("adminToken");
+const loginStatus = document.getElementById("loginStatus");
+const statusText = document.getElementById("status");
+const reviewList = document.getElementById("reviewList");
+
+function setStatus(message) {
+  statusText.textContent = message;
+}
+
+async function apiRequest(path, options = {}) {
+  const response = await fetch(API + path, {
+    ...options,
+    headers: {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer " + adminToken,
+      ...(options.headers || {})
+    }
+  });
+
+  const result = await response.json();
+
+  if (!response.ok) {
+    throw new Error(result.error || "Request failed.");
+  }
+
+  return result;
+}
+
+function formatDate(timestamp) {
+  if (!timestamp) return "Date unavailable";
+
+  return new Date(timestamp * 1000).toLocaleDateString(
+    undefined,
+    { day: "numeric", month: "short", year: "numeric" }
+  );
+}
+
+async function loadReviews() {
+  setStatus("Loading reviews...");
+  reviewList.replaceChildren();
+
+  try {
+    const result = await apiRequest(
+      "/admin/reviews?status=" + currentStatus
+    );
+
+    if (!result.reviews || result.reviews.length === 0) {
+      setStatus("No " + currentStatus + " reviews found.");
+      return;
+    }
+
+    setStatus(result.reviews.length + " review(s) found.");
+
+    result.reviews.forEach(function(review) {
+      const card = document.createElement("article");
+      card.className = "review";
+
+      const heading = document.createElement("h3");
+      heading.textContent = review.name;
+
+      const meta = document.createElement("div");
+      meta.className = "meta";
+      meta.textContent =
+        review.service + " · " + formatDate(review.created_at);
+
+      const stars = document.createElement("div");
+      stars.className = "stars";
+      stars.textContent =
+        "★".repeat(review.rating) + "☆".repeat(5 - review.rating);
+
+      const message = document.createElement("p");
+      message.textContent = review.message;
+
+      card.append(heading, meta, stars, message);
+
+      if (currentStatus === "pending") {
+        const actions = document.createElement("div");
+        actions.className = "actions";
+
+        const approve = document.createElement("button");
+        approve.className = "approve";
+        approve.textContent = "APPROVE";
+
+        const reject = document.createElement("button");
+        reject.className = "reject";
+        reject.textContent = "REJECT";
+
+        approve.addEventListener("click", function() {
+          updateReview(review.id, "approved", approve, reject);
+        });
+
+        reject.addEventListener("click", function() {
+          updateReview(review.id, "rejected", approve, reject);
+        });
+
+        actions.append(approve, reject);
+        card.append(actions);
+      }
+
+      reviewList.append(card);
+    });
+
+  } catch (error) {
+    setStatus(error.message);
+  }
+}
+
+async function updateReview(id, newStatus, firstButton, secondButton) {
+  if (!confirm("Are you sure you want to " + newStatus + " this review?")) {
+    return;
+  }
+
+  firstButton.disabled = true;
+  secondButton.disabled = true;
+
+  try {
+    await apiRequest(
+      "/admin/reviews/" + encodeURIComponent(id),
+      {
+        method: "PATCH",
+        body: JSON.stringify({ status: newStatus })
+      }
+    );
+
+    await loadReviews();
+
+  } catch (error) {
+    alert(error.message);
+    firstButton.disabled = false;
+    secondButton.disabled = false;
+  }
+}
+
+document.getElementById("loginButton").addEventListener("click", async function() {
+  const token = tokenInput.value.trim();
+
+  if (!token) {
+    loginStatus.textContent = "Enter your private admin token.";
+    return;
+  }
+
+  adminToken = token;
+  this.disabled = true;
+  loginStatus.textContent = "Checking access...";
+
+  try {
+    await apiRequest("/admin/reviews?status=pending");
+
+    loginPanel.classList.add("hidden");
+    dashboard.classList.remove("hidden");
+    tokenInput.value = "";
+
+    await loadReviews();
+
+  } catch (error) {
+    adminToken = "";
+    loginStatus.textContent = error.message;
+  } finally {
+    this.disabled = false;
+  }
+});
+
+document.querySelectorAll("[data-status]").forEach(function(button) {
+  button.addEventListener("click", function() {
+    currentStatus = button.dataset.status;
+
+    document.querySelectorAll("[data-status]").forEach(function(tab) {
+      tab.classList.toggle("active", tab === button);
+    });
+
+    loadReviews();
+  });
+});
+
+document.getElementById("logoutButton").addEventListener("click", function() {
+  adminToken = "";
+  reviewList.replaceChildren();
+  dashboard.classList.add("hidden");
+  loginPanel.classList.remove("hidden");
+  loginStatus.textContent = "You have logged out.";
+});
+</script>
+</body>
+</html>
