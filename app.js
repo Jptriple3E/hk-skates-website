@@ -6,6 +6,7 @@
 ===================================== */
 
 const WHATSAPP_NUMBER = "254710702023";
+const REVIEW_API = "https://hk-skates-reviews-api.emmanueleboh219.workers.dev";
 
 let cart = [];
 
@@ -311,21 +312,67 @@ Thank you.`;
 }
 
 
-/* CUSTOMER REVIEWS
-   Secure review backend is not connected yet.
-*/
+/* CUSTOMER REVIEWS */
 
 if (reviewForm && reviewSubmit && reviewStatus) {
-  reviewSubmit.disabled = true;
+  reviewSubmit.disabled = false;
 
   reviewStatus.textContent =
-    "Customer reviews will open once the secure review system is connected.";
+    "Your review will be checked by HK SKATES before it appears publicly.";
 
-  reviewForm.addEventListener("submit", function (event) {
+  reviewForm.addEventListener("submit", async function (event) {
     event.preventDefault();
 
-    reviewStatus.textContent =
-      "Review submissions are not available yet. Please check back soon.";
+    if (!reviewForm.reportValidity()) return;
+
+    const formData = new FormData(reviewForm);
+
+    const review = {
+      name: String(formData.get("name") || "").trim(),
+      service: String(formData.get("service") || "").trim(),
+      rating: Number(formData.get("rating")),
+      message: String(formData.get("message") || "").trim()
+    };
+
+    reviewSubmit.disabled = true;
+    reviewSubmit.textContent = "SENDING...";
+    reviewStatus.textContent = "Submitting your review securely...";
+
+    try {
+      const response = await fetch(REVIEW_API + "/api/reviews", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(review)
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(
+          result.error || "Your review could not be submitted."
+        );
+      }
+
+      reviewForm.reset();
+
+      reviewStatus.textContent =
+        "Thank you! Your review has been received and is awaiting approval.";
+
+      reviewStatus.style.color = "#267347";
+
+    } catch (error) {
+      reviewStatus.textContent =
+        error.message ||
+        "We couldn't submit your review. Please try again.";
+
+      reviewStatus.style.color = "#b33a32";
+
+    } finally {
+      reviewSubmit.disabled = false;
+      reviewSubmit.innerHTML = 'SUBMIT REVIEW <span>↗</span>';
+    }
   });
 }
 
