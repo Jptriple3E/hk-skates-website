@@ -167,7 +167,7 @@ document.querySelectorAll(".add-to-cart").forEach(function (button) {
 });
 
 
-/* UPDATE BAG */
+/* SAFE TEXT HANDLING */
 
 function escapeHTML(value) {
   return String(value).replace(/[&<>"']/g, function (char) {
@@ -180,6 +180,9 @@ function escapeHTML(value) {
     }[char];
   });
 }
+
+
+/* UPDATE BAG */
 
 function updateCart() {
   const totalQuantity = cart.reduce(function (total, item) {
@@ -312,7 +315,7 @@ Thank you.`;
 }
 
 
-/* CUSTOMER REVIEWS */
+/* CUSTOMER REVIEW SUBMISSION */
 
 if (reviewForm && reviewSubmit && reviewStatus) {
   reviewSubmit.disabled = false;
@@ -377,6 +380,111 @@ if (reviewForm && reviewSubmit && reviewStatus) {
 }
 
 
+/* LOAD APPROVED PUBLIC REVIEWS */
+
+async function loadApprovedReviews() {
+  const reviewContainer = document.getElementById("approvedReviews");
+  const averageElement = document.getElementById("reviewsAverage");
+  const starsElement = document.getElementById("reviewsStars");
+  const countElement = document.getElementById("reviewsCount");
+
+  if (!reviewContainer) return;
+
+  try {
+    const response = await fetch(REVIEW_API + "/api/reviews", {
+      method: "GET",
+      headers: {
+        "Accept": "application/json"
+      },
+      cache: "no-store"
+    });
+
+    if (!response.ok) {
+      throw new Error("Could not load customer reviews.");
+    }
+
+    const result = await response.json();
+
+    const reviews = Array.isArray(result.reviews)
+      ? result.reviews
+      : [];
+
+    const summary = result.summary || {};
+
+    const total = Number(summary.total) || reviews.length;
+    const average = Number(summary.average) || 0;
+
+    if (averageElement) {
+      averageElement.textContent =
+        total > 0 ? average.toFixed(1) : "—";
+    }
+
+    if (starsElement) {
+      const roundedRating = Math.round(average);
+
+      starsElement.textContent =
+        total > 0
+          ? "★".repeat(roundedRating) + "☆".repeat(5 - roundedRating)
+          : "☆☆☆☆☆";
+    }
+
+    if (countElement) {
+      countElement.textContent =
+        total === 1
+          ? "Based on 1 approved customer review"
+          : `Based on ${total} approved customer reviews`;
+    }
+
+    if (reviews.length === 0) {
+      reviewContainer.innerHTML = `
+        <div class="approved-review-card">
+          <p class="approved-review-message">
+            No public reviews yet. Be among the first to share your HK SKATES experience.
+          </p>
+        </div>
+      `;
+      return;
+    }
+
+    reviewContainer.innerHTML = reviews.map(function (review) {
+      const rating = Math.min(5, Math.max(1, Number(review.rating) || 0));
+
+      const stars =
+        "★".repeat(rating) + "☆".repeat(5 - rating);
+
+      return `
+        <article class="approved-review-card">
+          <div class="approved-review-stars" aria-label="${rating} out of 5 stars">
+            ${stars}
+          </div>
+
+          <p class="approved-review-message">${escapeHTML(review.message || "")}</p>
+
+          <p class="approved-review-name">${escapeHTML(review.name || "HK SKATES Customer")}</p>
+
+          <p class="approved-review-service">${escapeHTML(review.service || "Customer")}</p>
+        </article>
+      `;
+    }).join("");
+
+  } catch (error) {
+    console.error("Review loading error:", error);
+
+    reviewContainer.innerHTML = `
+      <div class="approved-review-card">
+        <p class="approved-review-message">
+          Customer reviews are temporarily unavailable. Please check back shortly.
+        </p>
+      </div>
+    `;
+
+    if (countElement) {
+      countElement.textContent = "Reviews temporarily unavailable.";
+    }
+  }
+}
+
+
 /* COPYRIGHT YEAR */
 
 if (currentYear) {
@@ -387,5 +495,6 @@ if (currentYear) {
 /* INITIALISE */
 
 updateCart();
+loadApprovedReviews();
 
 console.log("HK SKATES website loaded successfully.");
