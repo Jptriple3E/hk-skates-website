@@ -3,53 +3,50 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <title>HK SKATES | Skate Sales, Training & Repairs</title>
-
-  <meta name="description" content="Discover HK SKATES for skating equipment, skating training and dependable skate repairs. Serving beginners, experienced skaters, schools and institutions across East Africa.">
-
-  <meta name="theme-color" content="#080d18">
+  <title>HK SKATES | Skate Culture. Gear. Training.</title>
+  <meta name="description" content="Discover HK SKATES for skating equipment, training and dependable skate repairs. Supporting beginners, experienced skaters, schools and institutions across East Africa.">
+  <meta name="theme-color" content="#111111">
 
   <meta property="og:title" content="HK SKATES | Find Your Freedom">
-  <meta property="og:description" content="Skate sales, training and repairs. Everything you need to get rolling.">
+  <meta property="og:description" content="Skate sales, training and repairs. Find your freedom on wheels.">
   <meta property="og:type" content="website">
 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-  <!-- ANNOUNCEMENT BAR -->
   <div class="announcement-bar">
-    <p>HK SKATES — BUILT FOR EVERY SKATER</p>
+    <p>HK SKATES — MADE FOR THE LOVE OF MOVEMENT</p>
   </div>
 
-  <!-- HEADER -->
   <header class="site-header">
     <div class="header-inner">
 
-      <a href="#home" class="brand-logo">
-        <span>HK</span> SKATES
+      <a href="#home" class="brand-logo" aria-label="HK Skates home">
+        <span class="brand-mark">HK</span>
+        <span class="brand-name">SKATES<span class="brand-period">.</span></span>
       </a>
 
-      <button class="menu-toggle" id="menuToggle"
-        aria-label="Open navigation menu">
-        <span></span>
-        <span></span>
-        <span></span>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false">
+        <span></span><span></span><span></span>
       </button>
 
       <nav class="navigation" id="navigation">
-        <a href="#home">Home</a>
         <a href="#shop">Shop</a>
-        <a href="#services">Services</a>
-        <a href="#about">Our Story</a>
+        <a href="#services">What we do</a>
+        <a href="#about">Our story</a>
+        <a href="#reviews">Reviews</a>
         <a href="#contact">Contact</a>
       </nav>
 
       <button class="cart-trigger" id="cartTrigger">
-        CART <span id="cartCount">0</span>
+        BAG <span id="cartCount">0</span>
       </button>
 
     </div>
@@ -59,56 +56,46 @@
 
     <!-- HERO -->
     <section class="hero-section" id="home">
-
       <div class="hero-content">
-        <p class="eyebrow">THE HK SKATES EXPERIENCE</p>
+        <p class="eyebrow">WELCOME TO HK SKATES / EAST AFRICA</p>
 
         <h1>
-          FIND YOUR FREEDOM.
-          <span>FIND YOUR ROLL.</span>
+          LIFE IS BETTER
+          <span>ON WHEELS.</span>
         </h1>
 
         <p class="hero-description">
-          Your skating journey starts here. Get the right equipment,
-          learn with confidence and keep moving with dependable repairs.
+          The right gear. The confidence to learn. The freedom to move.
+          Everything you need to enjoy your skating journey starts here.
         </p>
 
         <div class="hero-actions">
-          <a href="#shop" class="btn btn-primary">EXPLORE THE SHOP</a>
-          <a href="#services" class="btn btn-outline">OUR SERVICES</a>
+          <a href="#shop" class="btn btn-primary">EXPLORE THE COLLECTION <span>↗</span></a>
+          <a href="#services" class="btn btn-outline">DISCOVER OUR SERVICES</a>
         </div>
 
-        <p class="hero-location">SKATE SALES · TRAINING · REPAIRS</p>
+        <div class="hero-bottom-line">
+          <span>SKATE SALES</span>
+          <span>TRAINING</span>
+          <span>REPAIRS</span>
+        </div>
       </div>
 
-      <div class="hero-image">
-        <img src="assets/skates.jpg"
-          alt="Inline skating equipment from HK SKATES">
+      <div class="hero-visual">
+        <img src="assets/skates.jpg" alt="Skating equipment available from HK SKATES">
+        <div class="hero-image-caption">
+          <span>01 / THE SKATING JOURNEY</span>
+          <span>FIND YOUR FREEDOM.</span>
+        </div>
+        <div class="hero-side-label">MOVE DIFFERENT.</div>
       </div>
-
     </section>
 
-    <!-- TRUST STRIP -->
-    <section class="trust-strip">
-      <div>
-        <strong>01</strong>
-        <span>QUALITY EQUIPMENT</span>
-      </div>
-
-      <div>
-        <strong>02</strong>
-        <span>PATIENT TRAINING</span>
-      </div>
-
-      <div>
-        <strong>03</strong>
-        <span>DEPENDABLE REPAIRS</span>
-      </div>
-
-      <div>
-        <strong>04</strong>
-        <span>ALL SKILL LEVELS</span>
-      </div>
+    <!-- BRAND STATEMENT -->
+    <section class="brand-statement">
+      <p>FOR THE FIRST-TIME SKATER.</p>
+      <span>FOR THE EVERYDAY RIDER.</span>
+      <p>FOR EVERYONE WHO LOVES TO MOVE.</p>
     </section>
 
     <!-- SHOP -->
@@ -116,134 +103,115 @@
 
       <div class="section-heading">
         <div>
-          <p class="eyebrow">GEAR UP AND GET MOVING</p>
-          <h2>THE SKATE COLLECTION</h2>
+          <p class="eyebrow">01 / THE COLLECTION</p>
+          <h2>GEAR UP.<br>GET OUT THERE.</h2>
         </div>
-
         <p>
           Explore skating equipment and accessories.
-          Contact us to confirm available products and prices.
+          Product availability and prices are confirmed directly by HK SKATES.
         </p>
       </div>
 
       <div class="product-grid">
 
-        <!-- PRODUCT 1 -->
         <article class="product-card">
           <div class="product-image">
-            <img src="assets/skates.jpg"
-              alt="Inline racing skates">
+            <span class="product-index">01</span>
+            <img src="assets/skates.jpg" alt="Inline skating equipment">
           </div>
-
           <div class="product-info">
-            <p class="product-category">SKATING EQUIPMENT</p>
+            <p class="product-category">THE ESSENTIAL</p>
             <h3>Inline Skates</h3>
-            <p>Find the right skates for your skating journey.</p>
-
-            <button class="btn btn-dark add-to-cart"
-              data-product="Inline Skates">
-              ADD TO CART
+            <p>Find the right pair for your skating journey.</p>
+            <button class="btn btn-dark add-to-cart" data-product="Inline Skates">
+              ADD TO BAG <span>+</span>
             </button>
           </div>
         </article>
 
-        <!-- PRODUCT 2 -->
         <article class="product-card">
           <div class="product-image">
-            <img src="assets/wheels.jpg"
-              alt="Colourful replacement skate wheels">
+            <span class="product-index">02</span>
+            <img src="assets/wheels.jpg" alt="Replacement skate wheels">
           </div>
-
           <div class="product-info">
-            <p class="product-category">SKATE COMPONENTS</p>
+            <p class="product-category">KEEP ROLLING</p>
             <h3>Skate Wheels</h3>
             <p>Explore replacement wheels for your skates.</p>
-
-            <button class="btn btn-dark add-to-cart"
-              data-product="Skate Wheels">
-              ADD TO CART
+            <button class="btn btn-dark add-to-cart" data-product="Skate Wheels">
+              ADD TO BAG <span>+</span>
             </button>
           </div>
         </article>
 
-        <!-- PRODUCT 3 -->
         <article class="product-card">
           <div class="product-image">
-            <img src="assets/helmet.jpg"
-              alt="Blue protective skating helmet">
+            <span class="product-index">03</span>
+            <img src="assets/helmet.jpg" alt="Protective skating helmet">
           </div>
-
           <div class="product-info">
-            <p class="product-category">SAFETY EQUIPMENT</p>
+            <p class="product-category">SAFETY FIRST</p>
             <h3>Skating Helmet</h3>
-            <p>Explore protective equipment for your skating sessions.</p>
-
-            <button class="btn btn-dark add-to-cart"
-              data-product="Skating Helmet">
-              ADD TO CART
+            <p>Explore protective equipment for your sessions.</p>
+            <button class="btn btn-dark add-to-cart" data-product="Skating Helmet">
+              ADD TO BAG <span>+</span>
             </button>
           </div>
         </article>
 
-        <!-- PRODUCT 4 -->
         <article class="product-card">
           <div class="product-image">
-            <img src="assets/product-4.jpg"
-              alt="Black and blue skating protective gear">
+            <span class="product-index">04</span>
+            <img src="assets/product-4.jpg" alt="Skating protective equipment">
           </div>
-
           <div class="product-info">
-            <p class="product-category">PROTECTIVE EQUIPMENT</p>
+            <p class="product-category">RIDE WITH CONFIDENCE</p>
             <h3>Protective Gear</h3>
             <p>Explore protective equipment for skating.</p>
-
-            <button class="btn btn-dark add-to-cart"
-              data-product="Protective Gear">
-              ADD TO CART
+            <button class="btn btn-dark add-to-cart" data-product="Protective Gear">
+              ADD TO BAG <span>+</span>
             </button>
           </div>
         </article>
 
-        <!-- PRODUCT 5 -->
         <article class="product-card">
           <div class="product-image">
-            <img src="assets/product-5.jpg"
-              alt="Skating accessories and maintenance equipment">
+            <span class="product-index">05</span>
+            <img src="assets/product-5.jpg" alt="Skating accessories and maintenance equipment">
           </div>
-
           <div class="product-info">
-            <p class="product-category">SKATING ACCESSORIES</p>
+            <p class="product-category">THE LITTLE EXTRAS</p>
             <h3>Skating Accessories</h3>
-            <p>Explore useful accessories and skate maintenance items.</p>
-
-            <button class="btn btn-dark add-to-cart"
-              data-product="Skating Accessories">
-              ADD TO CART
+            <p>Explore useful accessories and maintenance items.</p>
+            <button class="btn btn-dark add-to-cart" data-product="Skating Accessories">
+              ADD TO BAG <span>+</span>
             </button>
           </div>
         </article>
 
       </div>
+
+      <p class="shop-note">
+        Product images are illustrative. Contact HK SKATES to confirm actual products, availability and pricing.
+      </p>
     </section>
 
-    <!-- FEATURE BANNER -->
+    <!-- EDITORIAL FEATURE -->
     <section class="feature-banner">
       <div class="feature-image">
-        <img src="assets/wheels.jpg" alt="Skate wheels">
+        <img src="assets/product-4.jpg" alt="Skating protective equipment">
+        <span class="feature-image-tag">HK / SKATES</span>
       </div>
 
       <div class="feature-content">
-        <p class="eyebrow">YOUR JOURNEY STARTS HERE</p>
-        <h2>EVERY ROLL HAS A STORY.</h2>
-
+        <p class="eyebrow">02 / MORE THAN EQUIPMENT</p>
+        <h2>IT'S NOT JUST<br>A SPORT.<br>IT'S A FEELING.</h2>
         <p>
-          Whether you are learning your first moves or improving
-          your skills, HK SKATES is here to help you keep moving.
+          Every skater starts somewhere. Whether you're discovering
+          skating for the first time or building on years of experience,
+          we're here to support the journey.
         </p>
-
-        <a href="#contact" class="btn btn-primary">
-          GET IN TOUCH
-        </a>
+        <a href="#services" class="text-link">FIND YOUR STARTING POINT <span>↗</span></a>
       </div>
     </section>
 
@@ -252,60 +220,82 @@
 
       <div class="section-heading">
         <div>
-          <p class="eyebrow">WHAT WE DO</p>
-          <h2>ONE PLACE. THREE SERVICES.</h2>
+          <p class="eyebrow">03 / WHAT WE DO</p>
+          <h2>YOUR SKATING<br>PARTNER.</h2>
         </div>
-
         <p>
-          From choosing your equipment to learning and maintenance,
-          HK SKATES brings essential skating services together.
+          Three essential services. One place to get the support,
+          equipment and guidance you need.
         </p>
       </div>
 
       <div class="services-grid">
 
         <article class="service-card">
-          <span class="service-number">01</span>
-          <div class="service-icon">01</div>
+          <div class="service-topline">
+            <span>01</span>
+            <span>GEAR</span>
+          </div>
+          <div class="service-symbol">↗</div>
           <h3>SKATE SALES</h3>
           <p>
-            Find suitable skating equipment and accessories
+            Explore suitable skates, equipment and accessories
             for your needs and experience level.
           </p>
-
           <button class="text-link" data-service="Skate Sales">
-            ENQUIRE NOW →
+            ENQUIRE ABOUT GEAR <span>↗</span>
           </button>
         </article>
 
         <article class="service-card">
-          <span class="service-number">02</span>
-          <div class="service-icon">02</div>
+          <div class="service-topline">
+            <span>02</span>
+            <span>LEARN</span>
+          </div>
+          <div class="service-symbol">↗</div>
           <h3>SKATING TRAINING</h3>
           <p>
-            Build your skating confidence with patient
-            instruction designed to support your progress.
+            Build your confidence and improve your skills
+            with patient skating instruction.
           </p>
-
           <button class="text-link" data-service="Skating Training">
-            ENQUIRE NOW →
+            ASK ABOUT TRAINING <span>↗</span>
           </button>
         </article>
 
         <article class="service-card">
-          <span class="service-number">03</span>
-          <div class="service-icon">03</div>
+          <div class="service-topline">
+            <span>03</span>
+            <span>CARE</span>
+          </div>
+          <div class="service-symbol">↗</div>
           <h3>SKATE REPAIRS</h3>
           <p>
             Get dependable equipment repair services
             to help keep your skates ready for use.
           </p>
-
           <button class="text-link" data-service="Skate Repairs">
-            ENQUIRE NOW →
+            ENQUIRE ABOUT REPAIRS <span>↗</span>
           </button>
         </article>
 
+      </div>
+    </section>
+
+    <!-- COMMUNITY -->
+    <section class="community-section">
+      <div class="community-content">
+        <p class="eyebrow">04 / THE HK SKATES COMMUNITY</p>
+        <h2>EVERYONE<br>STARTS SOMEWHERE.</h2>
+        <p>
+          From beginners finding their balance to experienced skaters
+          pushing their limits, skating is for everyone.
+        </p>
+        <a href="#contact" class="btn btn-primary">BE PART OF THE JOURNEY <span>↗</span></a>
+      </div>
+      <div class="community-image">
+        <img src="assets/skates.jpg" alt="Skating equipment for the skating community">
+        <span>FIND YOUR FREEDOM / HK SKATES</span>
       </div>
     </section>
 
@@ -313,15 +303,13 @@
     <section class="about-section section-padding" id="about">
 
       <div class="about-image">
-        <img src="assets/skates.jpg"
-          alt="Skating equipment">
+        <img src="assets/product-5.jpg" alt="Skating equipment and accessories">
+        <span class="about-image-note">OUR STORY / 04</span>
       </div>
 
       <div class="about-content">
-
-        <p class="eyebrow">GET TO KNOW US</p>
-
-        <h2>MORE THAN SKATING.<br>WE'RE BUILDING A COMMUNITY.</h2>
+        <p class="eyebrow">05 / GET TO KNOW US</p>
+        <h2>BUILT AROUND<br>THE LOVE OF<br>SKATING.</h2>
 
         <p>
           HK SKATES is a skating business that sells skates,
@@ -335,7 +323,7 @@
         </p>
 
         <div class="vision-block">
-          <h3>OUR VISION</h3>
+          <span>OUR VISION</span>
           <p>
             To make skating an accessible, safe and enjoyable
             activity in our community.
@@ -343,52 +331,97 @@
         </div>
 
         <div class="vision-block">
-          <h3>OUR MISSION</h3>
+          <span>OUR MISSION</span>
           <p>
             To provide suitable equipment, patient instruction
             and dependable repairs in one place.
           </p>
         </div>
-
       </div>
     </section>
 
-    <!-- TRAINING BANNER -->
-    <section class="training-banner">
-
-      <div>
-        <p class="eyebrow">READY TO LEARN?</p>
-        <h2>YOUR FIRST ROLL STARTS WITH ONE STEP.</h2>
+    <!-- REVIEWS -->
+    <section class="reviews-section section-padding" id="reviews">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">06 / CUSTOMER VOICES</p>
+          <h2>THE COMMUNITY<br>HAS A SAY.</h2>
+        </div>
         <p>
-          Ask HK SKATES about training opportunities
-          for beginners and experienced skaters.
+          Your experience matters. Share your feedback and help
+          other people discover the HK SKATES experience.
         </p>
       </div>
 
-      <a href="#contact" class="btn btn-primary">
-        ASK ABOUT TRAINING
-      </a>
-
-    </section>
-
-    <!-- PAYMENT INFORMATION -->
-    <section class="payment-section section-padding" id="payment">
-
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">PAYMENT INFORMATION</p>
-          <h2>PAYMENT DETAILS</h2>
+      <div class="reviews-layout">
+        <div class="reviews-intro">
+          <span class="review-mark">“</span>
+          <h3>HAVE YOU<br>SKATED WITH US?</h3>
+          <p>
+            Bought equipment, joined a training session or used
+            our repair service? We'd love to hear how it went.
+          </p>
+          <p class="review-moderation-note">
+            Reviews will be checked by HK SKATES before they appear publicly.
+          </p>
         </div>
 
+        <div class="review-form-card">
+          <h3>LEAVE YOUR REVIEW</h3>
+
+          <form id="reviewForm">
+            <label for="reviewName">Your name</label>
+            <input id="reviewName" name="name" type="text" maxlength="60" placeholder="Enter your name" required>
+
+            <label for="reviewService">What was your experience with?</label>
+            <select id="reviewService" name="service" required>
+              <option value="">Choose a service</option>
+              <option value="Skate Sales">Skate sales</option>
+              <option value="Skating Training">Skating training</option>
+              <option value="Skate Repairs">Skate repairs</option>
+              <option value="Other">Other</option>
+            </select>
+
+            <label for="reviewRating">Your rating</label>
+            <select id="reviewRating" name="rating" required>
+              <option value="">Choose a rating</option>
+              <option value="5">★★★★★ — Excellent</option>
+              <option value="4">★★★★ — Very good</option>
+              <option value="3">★★★ — Good</option>
+              <option value="2">★★ — Fair</option>
+              <option value="1">★ — Needs improvement</option>
+            </select>
+
+            <label for="reviewMessage">Tell us about your experience</label>
+            <textarea id="reviewMessage" name="message" rows="5" maxlength="1000" placeholder="Write your review here..." required></textarea>
+
+            <button type="submit" class="btn btn-primary" id="reviewSubmit">
+              SUBMIT REVIEW <span>↗</span>
+            </button>
+
+            <p class="review-form-status" id="reviewStatus" aria-live="polite">
+              Review submissions will be enabled after the secure review system is connected.
+            </p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAYMENT -->
+    <section class="payment-section section-padding" id="payment">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">07 / PAYMENT INFORMATION</p>
+          <h2>PAYMENT<br>MADE CLEAR.</h2>
+        </div>
         <p>
-          Contact HK SKATES to confirm your order total
-          and payment instructions before making payment.
+          Contact HK SKATES to confirm your order total,
+          payment provider and instructions before making payment.
         </p>
       </div>
 
       <div class="payment-card">
-
-        <p class="payment-label">BANK PAYBILL DETAILS PROVIDED</p>
+        <p class="payment-label">PAYMENT DETAILS PROVIDED BY HK SKATES</p>
 
         <div class="payment-detail">
           <span>Business Number</span>
@@ -401,58 +434,46 @@
         </div>
 
         <p class="payment-warning">
-          Please confirm the payment provider, details and
-          total amount directly with HK SKATES before paying.
-          Keep your payment confirmation for reference.
+          Confirm the payment provider, details and total amount
+          directly with HK SKATES before paying. Keep your payment
+          confirmation for reference.
         </p>
 
         <button class="btn btn-primary" id="paymentEnquiry">
-          CONFIRM PAYMENT DETAILS
+          CONFIRM PAYMENT DETAILS <span>↗</span>
         </button>
-
       </div>
     </section>
 
     <!-- CONTACT -->
     <section class="contact-section section-padding" id="contact">
-
       <div class="contact-content">
-        <p class="eyebrow">LET'S GET YOU ROLLING</p>
-
-        <h2>HAVE A QUESTION?<br>LET'S TALK.</h2>
-
+        <p class="eyebrow">08 / YOUR NEXT MOVE</p>
+        <h2>LET'S GET<br>YOU ROLLING.</h2>
         <p>
-          Interested in buying skates, joining training
-          or repairing your equipment? Contact HK SKATES
-          directly on WhatsApp.
+          Looking for equipment, training or repairs?
+          Talk directly with HK SKATES and let's get you started.
         </p>
 
-        <a href="https://wa.me/254710702023"
-          target="_blank"
-          rel="noopener"
-          class="btn btn-primary">
-          CHAT WITH HK SKATES
+        <a href="https://wa.me/254710702023" target="_blank" rel="noopener" class="btn btn-primary">
+          CHAT WITH HK SKATES <span>↗</span>
         </a>
 
-        <p class="contact-note">
-          Serving the East African skating community.
-        </p>
+        <p class="contact-note">SERVING THE EAST AFRICAN SKATING COMMUNITY.</p>
       </div>
-
     </section>
 
   </main>
 
   <!-- FOOTER -->
   <footer class="site-footer">
-
     <div class="footer-main">
 
-      <div>
+      <div class="footer-brand">
         <a href="#home" class="brand-logo footer-logo">
-          <span>HK</span> SKATES
+          <span class="brand-mark">HK</span>
+          <span class="brand-name">SKATES<span class="brand-period">.</span></span>
         </a>
-
         <p>
           Skate sales, training and repairs.
           Helping more people discover the joy of skating.
@@ -461,46 +482,38 @@
 
       <div class="footer-links">
         <h3>EXPLORE</h3>
-        <a href="#home">Home</a>
         <a href="#shop">Shop</a>
         <a href="#services">Services</a>
-        <a href="#about">Our Story</a>
+        <a href="#about">Our story</a>
+        <a href="#reviews">Customer reviews</a>
         <a href="#contact">Contact</a>
       </div>
 
       <div class="footer-links">
-        <h3>CONTACT</h3>
-        <a href="https://wa.me/254710702023"
-          target="_blank" rel="noopener">
-          WhatsApp: 0710 702023
-        </a>
-        <a href="#payment">Payment Information</a>
+        <h3>GET IN TOUCH</h3>
+        <a href="https://wa.me/254710702023" target="_blank" rel="noopener">WhatsApp: 0710 702023</a>
+        <a href="#payment">Payment information</a>
       </div>
 
     </div>
 
     <div class="footer-bottom">
       <p>© <span id="currentYear">2026</span> HK SKATES. ALL RIGHTS RESERVED.</p>
-      <p>WEBSITE BY <a href="https://saas-web-portfolio-1r1h.vercel.app/#contact" target="_blank" rel="noopener">JP DIGITAL AI</a></p>
+      <p>DESIGNED BY <a href="https://jp-digital-ai-portfolio.vercel.app/#projects" target="_blank" rel="noopener">JP DIGITAL AI</a></p>
     </div>
-
   </footer>
 
-  <!-- CART OVERLAY -->
+  <!-- CART -->
   <div class="cart-overlay" id="cartOverlay">
-
     <div class="cart-panel">
 
       <div class="cart-header">
-        <h2>YOUR CART</h2>
-
-        <button id="cartClose" aria-label="Close cart">
-          ×
-        </button>
+        <h2>YOUR BAG</h2>
+        <button id="cartClose" aria-label="Close cart">×</button>
       </div>
 
       <div class="cart-items" id="cartItems">
-        <p>Your cart is currently empty.</p>
+        <p>Your bag is currently empty.</p>
       </div>
 
       <div class="cart-footer">
@@ -508,27 +521,23 @@
           Prices and availability will be confirmed
           by HK SKATES on WhatsApp.
         </p>
-
-        <button class="btn btn-primary"
-          id="cartCheckout">
+        <button class="btn btn-primary" id="cartCheckout">
           CHECK OUT ON WHATSAPP
         </button>
       </div>
 
     </div>
-
   </div>
 
   <!-- FLOATING WHATSAPP -->
   <a href="https://wa.me/254710702023"
-    class="floating-whatsapp"
-    target="_blank"
-    rel="noopener"
-    aria-label="Chat with HK SKATES on WhatsApp">
-    WHATSAPP
+     class="floating-whatsapp"
+     target="_blank"
+     rel="noopener"
+     aria-label="Chat with HK SKATES on WhatsApp">
+    <span>WHATSAPP</span> ↗
   </a>
 
   <script src="app.js"></script>
-
 </body>
 </html>
